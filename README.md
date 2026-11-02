@@ -17,3 +17,7 @@ For help getting started with Flutter development, view the
 samples, guidance on mobile development, and a full API reference..
 Developer of the project: MELESE KETEMA NIGUSE
 CTC ID: CTC-10139-26.
+
+Project idea file link: https://docs.google.com/document/d/1jVdnWpiarQYRpKcmm6SnjHcI5zIkXEyY/edit?usp=drive_link&ouid=100959157714479878867&rtpof=true&sd=true
+
+Presentation vidio link: https://drive.google.com/file/d/159phEEkNkObu_viWvfLnJJCWEVLwjDlQ/view?usp=drive_link
