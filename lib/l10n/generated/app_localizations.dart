@@ -709,6 +709,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seek intervals and playback preferences'**
   String get playbackHint;
+
+  /// No description provided for @sortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortByName;
+
+  /// No description provided for @sortByCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Track count'**
+  String get sortByCount;
+
+  /// No description provided for @sortByPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get sortByPath;
+
+  /// No description provided for @sortAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort ascending'**
+  String get sortAscending;
+
+  /// No description provided for @sortDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort descending'**
+  String get sortDescending;
+
+  /// No description provided for @noSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for \"{query}\"'**
+  String noSearchResults(String query);
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFromFavorites;
+
+  /// No description provided for @removeFromPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from playlist'**
+  String get removeFromPlaylist;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @selectOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Select this track'**
+  String get selectOne;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get selectAll;
+
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get clearSelection;
+
+  /// No description provided for @selectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectionCount(int count);
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tracks?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete {count, plural, =1{1 track} other{{count} tracks}} from this device?'**
+  String deleteConfirmBody(int count);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @playlistPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose playlist'**
+  String get playlistPickerTitle;
+
+  /// No description provided for @newPlaylistHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New playlist name'**
+  String get newPlaylistHint;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @myPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'My playlist'**
+  String get myPlaylist;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to share the selected tracks.'**
+  String get shareFailed;
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete the selected tracks.'**
+  String get deleteFailed;
+
+  /// No description provided for @announceTracksDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {count, plural, =1{1 track} other{{count} tracks}}'**
+  String announceTracksDeleted(int count);
 }
 
 class _AppLocalizationsDelegate

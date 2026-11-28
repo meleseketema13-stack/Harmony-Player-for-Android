@@ -242,9 +242,12 @@ class SecondaryControls extends ConsumerWidget {
         ),
         PlayerButton(
           icon: isFavorite ? Icons.favorite_rounded : Icons.favorite_border,
-          label: l10n.favoriteButton,
+          // An action label, not an on/off switch: screen readers announce
+          // "Add to favorites" or "Remove from favorites" directly.
+          label: isFavorite
+              ? l10n.removeFromFavorites
+              : l10n.addToFavorites,
           active: isFavorite,
-          value: isFavorite ? l10n.stateOn : l10n.stateOff,
           onPressed: enabled ? () => unawaited(toggleFavorite()) : null,
         ),
         PlayerButton(

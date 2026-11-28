@@ -13,6 +13,11 @@
     <!-- Library indexing: READ_MEDIA_AUDIO on Android 13+, READ_EXTERNAL_STORAGE
          on Android 12 and below (scoped storage does not apply there). -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <!-- Needed to delete audio files on Android 10 and below. On Android 11+
+         MediaStore writes are mediated by the system share/delete UI. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32"/>
@@ -43,6 +48,17 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Grants temporary read access to audio files passed to the system
+             share sheet (see MainActivity.shareUri). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
         <!-- audio_service: the media browser service that hosts the background
              AudioHandler and the notification/lock-screen controls. -->
         <service android:name="com.ryanheise.audioservice.AudioService"

@@ -370,4 +370,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playbackHint => 'Seek intervals and playback preferences';
+
+  @override
+  String get sortByName => 'Name';
+
+  @override
+  String get sortByCount => 'Track count';
+
+  @override
+  String get sortByPath => 'Path';
+
+  @override
+  String get sortAscending => 'Sort ascending';
+
+  @override
+  String get sortDescending => 'Sort descending';
+
+  @override
+  String noSearchResults(String query) {
+    return 'No results for \"$query\"';
+  }
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from favorites';
+
+  @override
+  String get removeFromPlaylist => 'Remove from playlist';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get selectOne => 'Select this track';
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get clearSelection => 'Clear selection';
+
+  @override
+  String selectionCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get deleteConfirmTitle => 'Delete tracks?';
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return 'Permanently delete $_temp0 from this device?';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get playlistPickerTitle => 'Choose playlist';
+
+  @override
+  String get newPlaylistHint => 'New playlist name';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get myPlaylist => 'My playlist';
+
+  @override
+  String get shareFailed => 'Unable to share the selected tracks.';
+
+  @override
+  String get deleteFailed => 'Unable to delete the selected tracks.';
+
+  @override
+  String announceTracksDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return 'Deleted $_temp0';
+  }
 }

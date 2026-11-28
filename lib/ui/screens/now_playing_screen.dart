@@ -123,6 +123,7 @@ class NowPlayingContent extends ConsumerWidget {
     final loadedDuration = ref.watch(trackDurationProvider).valueOrNull;
     final duration = loadedDuration ?? item?.duration ?? Duration.zero;
     final enabled = ref.watch(transportEnabledProvider);
+    final isFavorite = ref.watch(isFavoriteProvider);
     final jumpSeconds = ref.watch(seekIntervalProvider).valueOrNull ??
         TrackStore.defaultSeekIntervalSeconds;
 
@@ -143,6 +144,9 @@ class NowPlayingContent extends ConsumerWidget {
       jumpSeconds: jumpSeconds,
       onJumpForward: () => unawaited(handler.jumpForward()),
       onJumpBackward: () => unawaited(handler.jumpBackward()),
+      favoriteActionLabel: isFavorite
+          ? l10n.removeFromFavorites
+          : l10n.addToFavorites,
       onToggleFavorite: () async {
         final on = await handler.toggleFavorite();
         engine.announceFavorite(on);

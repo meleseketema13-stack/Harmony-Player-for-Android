@@ -205,5 +205,58 @@
   "stateOn": "On",
   "stateOff": "Off",
   "playback": "Playback",
-  "playbackHint": "Seek intervals and playback preferences"
+  "playbackHint": "Seek intervals and playback preferences",
+  "sortByName": "Name",
+  "sortByCount": "Track count",
+  "sortByPath": "Path",
+  "sortAscending": "Sort ascending",
+  "sortDescending": "Sort descending",
+  "noSearchResults": "No results for \"{query}\"",
+  "@noSearchResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites",
+  "removeFromPlaylist": "Remove from playlist",
+  "delete": "Delete",
+  "share": "Share",
+  "selectOne": "Select this track",
+  "selectAll": "Select all",
+  "clearSelection": "Clear selection",
+  "selectionCount": "{count} selected",
+  "@selectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Delete tracks?",
+  "deleteConfirmBody": "Permanently delete {count, plural, =1{1 track} other{{count} tracks}} from this device?",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "playlistPickerTitle": "Choose playlist",
+  "newPlaylistHint": "New playlist name",
+  "create": "Create",
+  "myPlaylist": "My playlist",
+  "shareFailed": "Unable to share the selected tracks.",
+  "deleteFailed": "Unable to delete the selected tracks.",
+  "announceTracksDeleted": "Deleted {count, plural, =1{1 track} other{{count} tracks}}",
+  "@announceTracksDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

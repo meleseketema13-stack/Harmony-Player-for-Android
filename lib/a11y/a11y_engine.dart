@@ -78,6 +78,10 @@ class A11yEngine {
   void announceFavorite(bool on) =>
       announce(on ? l10n.announceFavoriteOn : l10n.announceFavoriteOff);
 
+  /// Spoken confirmation after tracks are removed from the device.
+  void announceTracksDeleted(int count) =>
+      announce(l10n.announceTracksDeleted(count));
+
   void announceAddedToPlaylist() => announce(l10n.announceAddedToPlaylist);
 
   void announcePlayerMinimized() => announce(l10n.announcePlayerMinimized);
@@ -134,6 +138,7 @@ class A11yEngine {
     required int jumpSeconds,
     required VoidCallback onJumpForward,
     required VoidCallback onJumpBackward,
+    required String favoriteActionLabel,
     required VoidCallback onToggleFavorite,
     required VoidCallback onAddToPlaylist,
     required VoidCallback onToggleShuffle,
@@ -142,7 +147,7 @@ class A11yEngine {
     return <CustomSemanticsAction, VoidCallback>{
       CustomSemanticsAction(label: l10n.jumpBackward(jump)): onJumpBackward,
       CustomSemanticsAction(label: l10n.jumpForward(jump)): onJumpForward,
-      CustomSemanticsAction(label: l10n.toggleFavorite): onToggleFavorite,
+      CustomSemanticsAction(label: favoriteActionLabel): onToggleFavorite,
       CustomSemanticsAction(label: l10n.addToPlaylist): onAddToPlaylist,
       CustomSemanticsAction(label: l10n.shuffleButton): onToggleShuffle,
     };

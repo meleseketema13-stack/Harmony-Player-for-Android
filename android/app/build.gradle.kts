@@ -46,6 +46,11 @@ kotlin {
     }
 }
 
+dependencies {
+    // FileProvider is used by MainActivity to share local audio files.
+    implementation("androidx.core:core-ktx:1.13.1")
+}
+
 flutter {
     source = "../.."
 }

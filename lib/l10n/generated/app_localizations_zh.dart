@@ -365,4 +365,99 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playbackHint => '跳转间隔和播放偏好';
+
+  @override
+  String get sortByName => '名称';
+
+  @override
+  String get sortByCount => '歌曲数量';
+
+  @override
+  String get sortByPath => '路径';
+
+  @override
+  String get sortAscending => '升序排列';
+
+  @override
+  String get sortDescending => '降序排列';
+
+  @override
+  String noSearchResults(String query) {
+    return '没有找到“$query”的结果';
+  }
+
+  @override
+  String get addToFavorites => '添加到收藏';
+
+  @override
+  String get removeFromFavorites => '从收藏移除';
+
+  @override
+  String get removeFromPlaylist => '从播放列表移除';
+
+  @override
+  String get delete => '删除';
+
+  @override
+  String get share => '分享';
+
+  @override
+  String get selectOne => '选择此歌曲';
+
+  @override
+  String get selectAll => '全选';
+
+  @override
+  String get clearSelection => '取消选择';
+
+  @override
+  String selectionCount(int count) {
+    return '已选择 $count 首';
+  }
+
+  @override
+  String get deleteConfirmTitle => '删除歌曲？';
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 首歌曲',
+      one: '1 首歌曲',
+    );
+    return '从此设备永久删除$_temp0？';
+  }
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get playlistPickerTitle => '选择播放列表';
+
+  @override
+  String get newPlaylistHint => '新播放列表名称';
+
+  @override
+  String get create => '创建';
+
+  @override
+  String get myPlaylist => '我的播放列表';
+
+  @override
+  String get shareFailed => '无法分享所选歌曲。';
+
+  @override
+  String get deleteFailed => '无法删除所选歌曲。';
+
+  @override
+  String announceTracksDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 首歌曲',
+      one: '1 首歌曲',
+    );
+    return '已删除$_temp0';
+  }
 }

@@ -205,5 +205,58 @@
   "stateOn": "开",
   "stateOff": "关",
   "playback": "播放",
-  "playbackHint": "跳转间隔和播放偏好"
+  "playbackHint": "跳转间隔和播放偏好",
+  "sortByName": "名称",
+  "sortByCount": "歌曲数量",
+  "sortByPath": "路径",
+  "sortAscending": "升序排列",
+  "sortDescending": "降序排列",
+  "noSearchResults": "没有找到“{query}”的结果",
+  "@noSearchResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "addToFavorites": "添加到收藏",
+  "removeFromFavorites": "从收藏移除",
+  "removeFromPlaylist": "从播放列表移除",
+  "delete": "删除",
+  "share": "分享",
+  "selectOne": "选择此歌曲",
+  "selectAll": "全选",
+  "clearSelection": "取消选择",
+  "selectionCount": "已选择 {count} 首",
+  "@selectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "删除歌曲？",
+  "deleteConfirmBody": "从此设备永久删除{count, plural, =1{1 首歌曲} other{{count} 首歌曲}}？",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "取消",
+  "playlistPickerTitle": "选择播放列表",
+  "newPlaylistHint": "新播放列表名称",
+  "create": "创建",
+  "myPlaylist": "我的播放列表",
+  "shareFailed": "无法分享所选歌曲。",
+  "deleteFailed": "无法删除所选歌曲。",
+  "announceTracksDeleted": "已删除{count, plural, =1{1 首歌曲} other{{count} 首歌曲}}",
+  "@announceTracksDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

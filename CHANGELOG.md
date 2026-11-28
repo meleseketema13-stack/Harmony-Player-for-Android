@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+Adds library management and search across the app.
+
+**Search and sort everywhere.** All six library tabs — Folders, Albums, Artists, Genres, Playlists and Tracks — plus the Favorites page now have a search field, a sort-field menu and an ascending/descending toggle. The Genres tab is backed by real MediaStore genre tags instead of a placeholder.
+
+**One menu per music file.** The standalone favorite button beside each track is gone. Every music file now has a single More options menu with Delete, Share, Add/Remove from favorites, Add/Remove playlist, Select this track and Select all. Long-press or the checkbox starts multi-selection, with a toolbar offering the same actions in bulk.
+
+**Clearer favorite action.** The full player now says "Add to favorites" or "Remove from favorites" instead of announcing an On/Off switch state.
+
 ## 0.3.0
 
 A cleanup release focused on the bottom playback area and screen reader speech.

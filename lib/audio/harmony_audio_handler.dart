@@ -19,6 +19,7 @@ class LocalTrack {
     required this.title,
     this.artist = 'Unknown Artist',
     this.album,
+    this.genre,
     this.duration = Duration.zero,
     this.artUri,
     this.mediaId,
@@ -29,6 +30,7 @@ class LocalTrack {
   final String title;
   final String artist;
   final String? album;
+  final String? genre;
   final Duration duration;
   final Uri? artUri;
   final int? mediaId;
@@ -475,11 +477,51 @@ class HarmonyAudioHandler extends BaseAudioHandler {
   Future<bool> addToPlaylist() async {
     final track = currentTrack;
     if (track == null) return false;
-    if (_playlistIds.contains(track.id)) return false;
-    _playlistIds.add(track.id);
+    return addTrackToPlaylistById(track.id);
+  }
+
+  /// Registers an arbitrary track with the persisted playlist (used by the
+  /// library track menu when no queue is loaded).
+  Future<bool> addTrackToPlaylistById(String id) async {
+    if (_playlistIds.contains(id)) return false;
+    _playlistIds.add(id);
     await _store.savePlaylist(_playlistIds);
     _playlistController.add(List<String>.of(_playlistIds));
     return true;
+  }
+
+  /// Drops tracks deleted from the device from the in-memory queue, favorites
+  /// and persisted playlist. If the playing track was deleted, playback stops.
+  Future<void> removeDeletedTracks(Iterable<String> ids) async {
+    final removed = ids.toSet();
+    if (removed.isEmpty) return;
+
+    final wasPlayingRemoved =
+        _tracks.any((t) => removed.contains(t.id) && t.id == currentTrack?.id);
+    _tracks.removeWhere((t) => removed.contains(t.id));
+    queue.add(<MediaItem>[
+      for (final t in _tracks)
+        t.toMediaItem(favorite: _favorites.contains(t.id)),
+    ]);
+
+    var favoritesChanged = false;
+    var playlistChanged = false;
+    for (final id in removed) {
+      favoritesChanged |= _favorites.remove(id);
+      playlistChanged |= _playlistIds.remove(id);
+    }
+    if (favoritesChanged) {
+      await _store.saveFavorites(_favorites);
+      _favoritesController.add(Set<String>.of(_favorites));
+    }
+    if (playlistChanged) {
+      await _store.savePlaylist(_playlistIds);
+      _playlistController.add(List<String>.of(_playlistIds));
+    }
+    if (wasPlayingRemoved) {
+      await stop();
+      mediaItem.add(null);
+    }
   }
 
   /// Removes a track id from the persisted playlist (returns whether it was

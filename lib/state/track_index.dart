@@ -117,6 +117,19 @@ class TrackIndex extends Notifier<TrackIndexState> {
   /// Re-runs the scan (pull-to-refresh).
   Future<void> refresh() => _load();
 
+  /// Removes tracks deleted from the device from the ready index so every tab
+  /// immediately reflects the deletion without waiting for a full rescan.
+  Future<void> removeTracks(Iterable<String> ids) async {
+    final ready = state;
+    if (ready is! TrackIndexReady) return;
+    final removed = ids.toSet();
+    final remaining = ready.tracks
+        .where((t) => !removed.contains(t.id))
+        .toList(growable: false);
+    if (remaining.length == ready.tracks.length) return;
+    state = TrackIndexReady(List<LocalTrack>.unmodifiable(remaining));
+  }
+
   /// Groups tracks by their parent folder path.
   List<FolderEntry> folders() {
     final ready = state;
@@ -216,6 +229,58 @@ class TrackIndex extends Notifier<TrackIndexState> {
     return ready.tracks.where((t) => t.artist == artist).toList();
   }
 
+  /// Groups tracks by their MediaStore genre (falling back to "Unknown Genre"
+  /// for files without a genre tag).
+  List<GenreEntry> genres() {
+    final ready = state;
+    if (ready is! TrackIndexReady) return const <GenreEntry>[];
+    final map = <String, int>{};
+    for (final t in ready.tracks) {
+      final genre = t.genre ?? 'Unknown Genre';
+      map[genre] = (map[genre] ?? 0) + 1;
+    }
+    final entries = <GenreEntry>[
+      for (final e in map.entries)
+        GenreEntry(id: e.key.hashCode, genre: e.key, count: e.value),
+    ];
+    entries.sort((a, b) => a.genre.toLowerCase().compareTo(b.genre.toLowerCase()));
+    return entries;
+  }
+
+  /// Returns tracks in a specific genre.
+  List<LocalTrack> tracksInGenre(String genre) {
+    final ready = state;
+    if (ready is! TrackIndexReady) return const <LocalTrack>[];
+    return ready.tracks.where((t) => (t.genre ?? 'Unknown Genre') == genre).toList();
+  }
+
+  /// Creates a MediaStore playlist on Android.
+  Future<bool> createMediaPlaylist(String name) async {
+    try {
+      return await audioQuery.createPlaylist(name);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Adds a MediaStore audio id to a playlist on Android.
+  Future<bool> addToMediaPlaylist(int playlistId, int audioId) async {
+    try {
+      return await audioQuery.addToPlaylist(playlistId, audioId);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Removes a MediaStore audio id from a playlist on Android.
+  Future<bool> removeFromMediaPlaylist(int playlistId, int audioId) async {
+    try {
+      return await audioQuery.removeFromPlaylist(playlistId, audioId);
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Returns playlist entries from on_audio_query.
   Future<List<PlaylistInfo>> playlists() async {
     try {
@@ -251,6 +316,7 @@ class TrackIndex extends Notifier<TrackIndexState> {
       title: title,
       artist: artist ?? 'Unknown Artist',
       album: album,
+      genre: _nonEmpty(song.genre),
       duration: Duration(milliseconds: song.duration ?? 0),
       mediaId: song.id,
       artUri: song.albumId != null
